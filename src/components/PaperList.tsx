@@ -76,7 +76,7 @@ export const PaperList = ({ papers }: PaperListProps) => {
             width={dimensions.width}
             height={dimensions.height}
             recycle={false}
-            numberOfPieces={40}
+            numberOfPieces={67}
             gravity={0.3}
             wind={0.005}
             friction={0.99}
