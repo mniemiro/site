@@ -26,7 +26,7 @@ export const PaperList = ({ papers }: PaperListProps) => {
       const rect = paperRefs.current[openIndex]?.getBoundingClientRect();
       if (rect) {
         setDimensions({
-          width: rect.width + 200,
+          width: rect.width,
           height: 200,
           x: rect.x,
           y: rect.y
