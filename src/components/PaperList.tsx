@@ -27,7 +27,7 @@ export const PaperList = ({ papers }: PaperListProps) => {
       if (rect) {
         setDimensions({
           width: rect.width,
-          height: 200,
+          height: Math.max(window.innerHeight - rect.y, 0),
           x: rect.x,
           y: rect.y
         });
@@ -77,6 +77,7 @@ export const PaperList = ({ papers }: PaperListProps) => {
             height={dimensions.height}
             recycle={false}
             numberOfPieces={67}
+            tweenDuration={400}
             gravity={0.3}
             wind={0.005}
             friction={0.99}
