@@ -78,9 +78,9 @@ export const PaperList = ({ papers }: PaperListProps) => {
             recycle={false}
             numberOfPieces={67}
             tweenDuration={400}
-            gravity={0.3}
+            gravity={0.9}
             wind={0.005}
-            friction={0.99}
+            friction={0.98}
             initialVelocityY={1.2}
             style={{
               position: 'fixed',
