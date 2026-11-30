@@ -13,6 +13,8 @@ interface PaperListProps {
   papers: Paper[];
 }
 
+const CONFETTI_HEADROOM = 140;
+
 export const PaperList = ({ papers }: PaperListProps) => {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const [showConfetti, setShowConfetti] = useState(false);
@@ -27,9 +29,9 @@ export const PaperList = ({ papers }: PaperListProps) => {
       if (rect) {
         setDimensions({
           width: rect.width,
-          height: Math.max(window.innerHeight - rect.y, 0),
+          height: Math.max(window.innerHeight - rect.y, 0) + CONFETTI_HEADROOM,
           x: rect.x,
-          y: rect.y
+          y: rect.y - CONFETTI_HEADROOM
         });
       }
     }
@@ -78,10 +80,11 @@ export const PaperList = ({ papers }: PaperListProps) => {
             recycle={false}
             numberOfPieces={67}
             tweenDuration={400}
-            gravity={0.9}
+            confettiSource={{ x: 0, y: CONFETTI_HEADROOM, w: dimensions.width, h: 0 }}
+            gravity={0.5}
             wind={0.005}
             friction={0.98}
-            initialVelocityY={1.2}
+            initialVelocityY={{ min: -12, max: -5 }}
             style={{
               position: 'fixed',
               left: dimensions.x,
@@ -89,7 +92,10 @@ export const PaperList = ({ papers }: PaperListProps) => {
               pointerEvents: 'none',
               zIndex: 50
             }}
-            drawShape={ctx => {
+            drawShape={function (this: { spawnedAt?: number }, ctx) {
+              if (this.spawnedAt == null) this.spawnedAt = performance.now();
+              const age = (performance.now() - this.spawnedAt) / 1000;
+              ctx.globalAlpha = Math.exp(-Math.max(0, age - 0.12) / 0.28);
               ctx.beginPath();
               ctx.arc(0, 0, 1.5, 0, 2 * Math.PI);
               ctx.fill();
