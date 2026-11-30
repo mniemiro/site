@@ -120,6 +120,17 @@ const Miscellany = () => {
           </a>
           .
         </li>
+        <li>
+          <a
+            href="https://math.vanderbilt.edu/schectex/ccc/choice.html"
+            className="text-link hover:text-link-hover hover:border-b-2 hover:border-link-hover transition-colors"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Axiom of Choice
+          </a>
+          , Eric Schechter.
+        </li>
       </ul>
       
       <h3 className="mt-8 text-lg font-medium text-right mb-4">
