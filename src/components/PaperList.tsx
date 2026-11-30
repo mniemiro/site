@@ -83,7 +83,7 @@ export const PaperList = ({ papers }: PaperListProps) => {
             confettiSource={{ x: 0, y: CONFETTI_HEADROOM, w: dimensions.width, h: 0 }}
             gravity={0.4}
             wind={0.005}
-            friction={0.9}
+            friction={0.935}
             initialVelocityY={{ min: -5, max: -1 }}
             style={{
               position: 'fixed',
