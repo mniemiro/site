@@ -3,6 +3,13 @@ import { PaperList } from '../components/PaperList';
 const Notes = () => {
   const notes = [
     {
+      title: "Nielsen–Schreier implies choice",
+      subtitle: "Preprint.",
+      description: "In Zermelo-Fraenkel set theory, a set \\(X\\) regarded as a discrete space may possess nontrivial first cohomology. Building on the work of Blass and Diaconescu, we develop elementary techniques to quantify the axiom of choice in \\(H^1\\) and “embed” choice problems into an algebro-topological context. We apply this perspective to settle two old problems. First, we prove that abelian cohomology effectively measures choice over \\(X\\): the vanishing \\(H^1(X; A) = 0\\) for all abelian groups \\(A\\) is equivalent to (1) the axiom of choice over \\(X\\) and (2) the projectivity of the abelian group \\(\\mathbb{Z}[X]\\). This disproves a conjecture of Blass and recovers his characterizations of choice. Second, we prove that the Nielsen–Schreier theorem (that every subgroup of a free group is free) implies abelian vanishing, hence the axiom of choice. This settles an open problem dating back to 1930.",
+      date: "2026",
+      link: "/docs/nielsen_schreier.pdf"
+    },
+    {
       title: "Ambidexterity and Semiadditivity",
       subtitle: "In preparation",
       description: "My paper for the University of Chicago 2023 REU. Thanks to Peter May for advising me.",

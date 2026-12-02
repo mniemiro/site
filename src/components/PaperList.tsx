@@ -1,5 +1,6 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
 import Confetti from 'react-confetti';
+import { MathJax } from 'better-react-mathjax';
 
 interface Paper {
   title: string;
@@ -110,18 +111,16 @@ export const PaperList = ({ papers }: PaperListProps) => {
             className="paper-entry relative"
             ref={el => paperRefs.current[index] = el}
           >
-            {paper.description && (
-              <div className="absolute -left-4 -top-0.5">
-                <span className="text-[14.88px]">
-                  {openIndex === index ? '-' : '+'}
-                </span>
-              </div>
-            )}
             <div className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-px items-baseline">
               <div
-                className={`font-bold text-[17.36px] leading-none tracking-[-0.5px] ${paper.description ? "cursor-pointer" : ""}`}
+                className={`relative font-bold text-[17.36px] leading-none tracking-[-0.5px] ${paper.description ? "cursor-pointer" : ""}`}
                 onClick={paper.description ? () => handleClick(index) : undefined}
               >
+                {paper.description && (
+                  <span className="absolute top-1/2 -left-4 -translate-y-1/2 text-[14.88px] font-normal leading-none tracking-normal">
+                    {openIndex === index ? '-' : '+'}
+                  </span>
+                )}
                 [{index + 1}] {paper.title}
               </div>
               {paper.link ? (
@@ -147,8 +146,8 @@ export const PaperList = ({ papers }: PaperListProps) => {
               </span>
             </div>
             {openIndex === index && paper.description && (
-              <div className="pl-4 mt-2 text-[13.64px] leading-[1.125] max-w-[75%]">
-                {paper.description}
+              <div className="pl-4 mt-2 text-[13.64px] leading-[1.45] max-w-[75%]">
+                <MathJax dynamic>{paper.description}</MathJax>
               </div>
             )}
           </div>
