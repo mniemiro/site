@@ -111,7 +111,7 @@ export const PaperList = ({ papers }: PaperListProps) => {
             className="paper-entry relative"
             ref={el => paperRefs.current[index] = el}
           >
-            <div className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-px items-baseline">
+            <div className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-[3px] items-baseline">
               <div
                 className={`relative font-bold text-[17.36px] leading-none tracking-[-0.5px] ${paper.description ? "cursor-pointer" : ""}`}
                 onClick={paper.description ? () => handleClick(index) : undefined}
