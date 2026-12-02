@@ -82,10 +82,10 @@ export const PaperList = ({ papers }: PaperListProps) => {
             numberOfPieces={67}
             tweenDuration={400}
             confettiSource={{ x: 0, y: CONFETTI_HEADROOM, w: dimensions.width, h: 0 }}
-            gravity={0.4}
-            wind={0.005}
-            friction={0.935}
-            initialVelocityY={{ min: -3, max: -1 }}
+            gravity={0.5}
+            wind={0.007}
+            friction={0.91}
+            initialVelocityY={{ min: -4, max: -1 }}
             style={{
               position: 'fixed',
               left: dimensions.x,
@@ -96,7 +96,7 @@ export const PaperList = ({ papers }: PaperListProps) => {
             drawShape={function (this: { spawnedAt?: number }, ctx) {
               if (this.spawnedAt == null) this.spawnedAt = performance.now();
               const age = (performance.now() - this.spawnedAt) / 1000;
-              ctx.globalAlpha = Math.exp(-Math.max(0, age - 0.167) / 0.45);
+              ctx.globalAlpha = Math.exp(-Math.max(0, age - 0.25) / 0.45);
               ctx.beginPath();
               ctx.arc(0, 0, 1.67, 0, 2 * Math.PI);
               ctx.fill();
