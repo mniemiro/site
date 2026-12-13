@@ -105,60 +105,60 @@ export const PaperList = ({ papers }: PaperListProps) => {
           />
         )}
       </div>
-      <div className="space-y-6">
+      <div className="space-y-10">
         {papers.map((paper, index) => (
           <div 
             key={index} 
             className="paper-entry relative"
             ref={el => paperRefs.current[index] = el}
           >
-            <div className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-[3px] items-baseline">
-              <div
-                className={`relative font-bold text-[17.36px] leading-none tracking-[-0.5px] ${paper.description ? "cursor-pointer" : ""}`}
-                onClick={paper.description ? () => handleClick(index) : undefined}
-              >
-                {paper.description && (
-                  <span className="absolute top-1/2 -left-4 -translate-y-1/2 text-[14.88px] font-normal leading-none tracking-normal">
-                    {openIndex === index ? '-' : '+'}
-                  </span>
-                )}
-                [{index + 1}] {paper.title}
-              </div>
-              {paper.arxiv || paper.link ? (
-                <div className="flex flex-col items-end gap-y-[3px]">
-                  {paper.arxiv ? (
-                    <a
-                      href={paper.arxiv}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[14.88px] leading-none text-link hover:text-link-hover hover:underline"
-                    >
-                      [arXiv]
-                    </a>
-                  ) : null}
-                  {paper.link ? (
-                    <a
-                      href={paper.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[14.88px] leading-none text-link hover:text-link-hover hover:underline"
-                    >
-                      [pdf]
-                    </a>
-                  ) : null}
+            <div className="flex items-start justify-between gap-x-4">
+              <div className="min-w-0">
+                <div
+                  className={`relative font-bold text-[17.36px] leading-none tracking-[-0.5px] ${paper.description ? "cursor-pointer" : ""}`}
+                  onClick={paper.description ? () => handleClick(index) : undefined}
+                >
+                  {paper.description && (
+                    <span className="absolute top-1/2 -left-4 -translate-y-1/2 text-[14.88px] font-normal leading-none tracking-normal">
+                      {openIndex === index ? '-' : '+'}
+                    </span>
+                  )}
+                  [{index + 1}] {paper.title}
                 </div>
-              ) : (
-                <span />
-              )}
-              <div
-                className={`font-light italic text-[14.88px] leading-none tracking-wide ${paper.description ? "cursor-pointer" : ""}`}
-                onClick={paper.description ? () => handleClick(index) : undefined}
-              >
-                {paper.subtitle}
+                <div
+                  className={`mt-[3px] font-light italic text-[14.88px] leading-none tracking-wide ${paper.description ? "cursor-pointer" : ""}`}
+                  onClick={paper.description ? () => handleClick(index) : undefined}
+                >
+                  {paper.subtitle}
+                </div>
               </div>
-              <span className="justify-self-end text-[14.88px] leading-none text-muted-foreground opacity-80">
-                {paper.date}
-              </span>
+              <div className="flex shrink-0 flex-col items-end gap-y-2">
+                {paper.arxiv ? (
+                  <a
+                    href={paper.arxiv}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[14.88px] leading-none text-link hover:text-link-hover hover:underline"
+                  >
+                    [arXiv]
+                  </a>
+                ) : null}
+                {paper.link ? (
+                  <a
+                    href={paper.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[14.88px] leading-none text-link hover:text-link-hover hover:underline"
+                  >
+                    [pdf]
+                  </a>
+                ) : null}
+                {paper.date ? (
+                  <span className="text-[14.88px] leading-none text-muted-foreground opacity-80">
+                    {paper.date}
+                  </span>
+                ) : null}
+              </div>
             </div>
             {openIndex === index && paper.description && (
               <div className="pl-4 mt-2 text-[13.64px] leading-[1.45] max-w-[75%]">
