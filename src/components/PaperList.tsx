@@ -8,6 +8,7 @@ interface Paper {
   description: string;
   date: string;
   link?: string;
+  arxiv?: string;
 }
 
 interface PaperListProps {
@@ -123,15 +124,29 @@ export const PaperList = ({ papers }: PaperListProps) => {
                 )}
                 [{index + 1}] {paper.title}
               </div>
-              {paper.link ? (
-                <a
-                  href={paper.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[14.88px] leading-none text-link hover:text-link-hover hover:underline"
-                >
-                  [link]
-                </a>
+              {paper.arxiv || paper.link ? (
+                <div className="flex flex-col items-end gap-y-[3px]">
+                  {paper.arxiv ? (
+                    <a
+                      href={paper.arxiv}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[14.88px] leading-none text-link hover:text-link-hover hover:underline"
+                    >
+                      [arXiv]
+                    </a>
+                  ) : null}
+                  {paper.link ? (
+                    <a
+                      href={paper.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[14.88px] leading-none text-link hover:text-link-hover hover:underline"
+                    >
+                      [pdf]
+                    </a>
+                  ) : null}
+                </div>
               ) : (
                 <span />
               )}
