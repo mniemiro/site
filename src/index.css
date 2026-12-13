@@ -96,7 +96,7 @@
 }
 
 .site-main {
-  grid-column: 3 / span 4;
+  grid-column: 4 / span 4;
   grid-row: 3;
   min-width: 0;
   padding-top: 2rem;
