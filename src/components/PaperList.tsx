@@ -132,7 +132,7 @@ export const PaperList = ({ papers }: PaperListProps) => {
                   {paper.subtitle}
                 </div>
               </div>
-              <div className="flex shrink-0 flex-col items-end gap-y-[8px]">
+              <div className="flex shrink-0 flex-col items-end gap-y-[6px]">
                 {paper.arxiv ? (
                   <a
                     href={paper.arxiv}
