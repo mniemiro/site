@@ -113,7 +113,7 @@
   display: grid;
   grid-template-columns: repeat(11, minmax(0, 1fr));
   pointer-events: none;
-  font-family: "Inconsolata", monospace;
+  font-family: "Google Sans Flex", sans-serif;
   font-size: 23.56px;
   line-height: 1.1;
 }
