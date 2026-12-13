@@ -105,7 +105,7 @@ export const PaperList = ({ papers }: PaperListProps) => {
           />
         )}
       </div>
-      <div className="space-y-10">
+      <div className="space-y-[38px]">
         {papers.map((paper, index) => (
           <div 
             key={index} 
@@ -132,7 +132,7 @@ export const PaperList = ({ papers }: PaperListProps) => {
                   {paper.subtitle}
                 </div>
               </div>
-              <div className="flex shrink-0 flex-col items-end gap-y-2">
+              <div className="flex shrink-0 flex-col items-end gap-y-[8px]">
                 {paper.arxiv ? (
                   <a
                     href={paper.arxiv}
