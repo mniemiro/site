@@ -150,9 +150,9 @@
 }
 
 .site-nav .nav-active {
-  font-weight: 800;
+  font-weight: 600;
   font-stretch: 125%;
-  font-variation-settings: "wdth" 125, "wght" 800;
+  font-variation-settings: "wdth" 125, "wght" 600;
   opacity: 1;
 }
 
